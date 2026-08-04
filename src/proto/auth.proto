@@ -1,0 +1,46 @@
+syntax = "proto3";
+
+message TokenString {
+  string  token = 1;
+}
+
+message AuthResp {
+  string  token = 1;
+  bool auth = 2;
+}
+
+message AuthStatus {
+  bool ok = 1;
+  string email = 2;
+}
+
+message User {
+  string email = 1;
+  string firstName = 2;
+  string lastName = 3;
+  string phone = 4;
+  string password = 5;
+}
+
+message UserEmail {
+  string email = 1;
+}
+
+message ChangePassRequest {
+  string email = 1;
+  string oldPass = 2;
+  string newPass = 3;
+}
+
+message EmailPass {
+  string email = 1;
+  string password = 2;
+}
+
+service Auth {
+  rpc RegUser(User) returns (TokenString) {};
+  rpc AuthUser(EmailPass) returns(AuthResp) {};
+  rpc ChangePassword(ChangePassRequest) returns(TokenString) {};
+  rpc ResetPassword(UserEmail) returns(AuthStatus) {};
+  rpc CheckAuth(TokenString) returns (AuthStatus) {};
+}

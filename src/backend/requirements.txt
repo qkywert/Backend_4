@@ -1,0 +1,9 @@
+fastapi==0.104.1
+uvicorn==0.24.0
+pydantic==2.5.0
+SQLAlchemy==2.0.23
+asyncpg==0.29.0
+python-multipart==0.0.6
+dishka==1.4.2
+grpcio==1.64.1
+grpcio-tools==1.64.1
